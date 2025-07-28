@@ -475,11 +475,6 @@
               <FilePath>..\..\..\CherryUSB\class\msc\usbd_msc.c</FilePath>
             </File>
             <File>
-              <FileName>usbd_cdc.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\..\CherryUSB\class\cdc\usbd_cdc.c</FilePath>
-            </File>
-            <File>
               <FileName>usbd_hid.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\..\CherryUSB\class\hid\usbd_hid.c</FilePath>
@@ -493,6 +488,11 @@
               <FileName>usb_glue_es.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\..\CherryUSB\port\musb\usb_glue_es.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbd_cdc_acm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\CherryUSB\class\cdc\usbd_cdc_acm.c</FilePath>
             </File>
           </Files>
         </Group>
