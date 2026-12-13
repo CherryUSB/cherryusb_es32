@@ -10,8 +10,8 @@
       <TargetName>target</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pArmCC>6140001::V6.14.1::ARMCLANG</pArmCC>
-      <pCCUsed>6140001::V6.14.1::ARMCLANG</pCCUsed>
+      <pArmCC>6240000::V6.24::ARMCLANG</pArmCC>
+      <pCCUsed>6240000::V6.24::ARMCLANG</pCCUsed>
       <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
@@ -187,6 +187,7 @@
             <RvdsVP>0</RvdsVP>
             <RvdsMve>0</RvdsMve>
             <RvdsCdeCp>0</RvdsCdeCp>
+            <nBranchProt>0</nBranchProt>
             <hadIRAM2>0</hadIRAM2>
             <hadIROM2>0</hadIROM2>
             <StupSel>8</StupSel>
@@ -314,7 +315,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>1</Optim>
+            <Optim>3</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -329,7 +330,7 @@
             <uC99>0</uC99>
             <uGnu>0</uGnu>
             <useXO>0</useXO>
-            <v6Lang>3</v6Lang>
+            <v6Lang>4</v6Lang>
             <v6LangP>3</v6LangP>
             <vShortEn>1</vShortEn>
             <vShortWch>1</vShortWch>
@@ -338,9 +339,9 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>ES32F36xx,</Define>
+              <Define>ES32F36xx,CONFIG_TEST_USBH_MSC,CONFIG_TEST_USBH_HID,CONFIG_TEST_USBH_SERIAL</Define>
               <Undefine></Undefine>
-              <IncludePath>..\..\..\Drivers\CMSIS\Include;..\..\..\Drivers\CMSIS\Device\EastSoft\ES32F36xx\Include;..\..\..\Drivers\ALD\ES32F36xx\Include;..\Inc;..\..\..\CherryUSB\common;..\..\..\CherryUSB\core;..\..\..\CherryUSB\class\cdc;..\..\..\CherryUSB\class\hid;..\..\..\CherryUSB\class\msc;..\..\..\CherryUSB\class\hub;..\..\..\CherryUSB\class\audio;..\..\..\CherryUSB\class\video;..\..\..\CherryUSB\class\wireless;..\..\..\CherryUSB\osal;..\..\..\CherryUSB\third_party\FreeRTOS-10.4\include;..\..\..\CherryUSB\third_party\FreeRTOS-10.4\portable\GCC\ARM_CM3;..\..\..\CherryUSB\third_party\fatfs-0.14\source</IncludePath>
+              <IncludePath>..\..\..\Drivers\CMSIS\Include;..\..\..\Drivers\CMSIS\Device\EastSoft\ES32F36xx\Include;..\..\..\Drivers\ALD\ES32F36xx\Include;..\Inc;..\..\..\CherryUSB\common;..\..\..\CherryUSB\core;..\..\..\CherryUSB\class\cdc;..\..\..\CherryUSB\class\hid;..\..\..\CherryUSB\class\msc;..\..\..\CherryUSB\class\hub;..\..\..\CherryUSB\class\audio;..\..\..\CherryUSB\class\video;..\..\..\CherryUSB\class\wireless;..\..\..\CherryUSB\osal;..\..\..\CherryUSB\third_party\FreeRTOS-10.4\include;..\..\..\CherryUSB\third_party\FreeRTOS-10.4\portable\GCC\ARM_CM3;..\..\..\CherryUSB\third_party\fatfs-0.14\source;..\..\..\CherryUSB\class\serial</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -470,11 +471,6 @@
               <FilePath>..\..\..\CherryUSB\core\usbh_core.c</FilePath>
             </File>
             <File>
-              <FileName>usbh_cdc_acm.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\..\CherryUSB\class\cdc\usbh_cdc_acm.c</FilePath>
-            </File>
-            <File>
               <FileName>usbh_msc.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\..\CherryUSB\class\msc\usbh_msc.c</FilePath>
@@ -503,6 +499,41 @@
               <FileName>usb_glue_es.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\..\CherryUSB\port\musb\usb_glue_es.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbh_cdc_acm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\CherryUSB\class\serial\usbh_cdc_acm.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbh_ch34x.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\CherryUSB\class\serial\usbh_ch34x.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbh_cp210x.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\CherryUSB\class\serial\usbh_cp210x.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbh_ftdi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\CherryUSB\class\serial\usbh_ftdi.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbh_gsm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\CherryUSB\class\serial\usbh_gsm.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbh_pl2303.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\CherryUSB\class\serial\usbh_pl2303.c</FilePath>
+            </File>
+            <File>
+              <FileName>usbh_serial.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\CherryUSB\class\serial\usbh_serial.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -548,36 +579,6 @@
               <FileName>port.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\..\CherryUSB\third_party\FreeRTOS-10.4\portable\GCC\ARM_CM3\port.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>Fatfs</GroupName>
-          <Files>
-            <File>
-              <FileName>diskio.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\..\CherryUSB\third_party\fatfs-0.14\source\diskio.c</FilePath>
-            </File>
-            <File>
-              <FileName>ff.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\..\CherryUSB\third_party\fatfs-0.14\source\ff.c</FilePath>
-            </File>
-            <File>
-              <FileName>ffsystem.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\..\CherryUSB\third_party\fatfs-0.14\source\ffsystem.c</FilePath>
-            </File>
-            <File>
-              <FileName>ffunicode.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\..\CherryUSB\third_party\fatfs-0.14\source\ffunicode.c</FilePath>
-            </File>
-            <File>
-              <FileName>usbh_fatfs.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\..\CherryUSB\platform\fatfs\usbh_fatfs.c</FilePath>
             </File>
           </Files>
         </Group>

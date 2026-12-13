@@ -123,6 +123,9 @@ void usb_hc_low_level_init(struct usbh_bus *bus)
     usb_pin_init();
 }
 
+void usb_hc_low_level_deinit(struct usbh_bus *bus)
+{
+}
 /**
   * @brief  Test main function
   * @retval Status.
@@ -141,7 +144,7 @@ int main()
     uart_pin_init();
     printf("\rSystem start...\r\n");
 
-    usbh_initialize(0, USB0_BASE);
+    usbh_initialize(0, USB0_BASE, NULL);
 
     vTaskStartScheduler();
     while (1) {

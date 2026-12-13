@@ -31,7 +31,6 @@
   */
 #include "main.h"
 #include "usbd_core.h"
-#include "usbd_cdc.h"
 
 uart_handle_t h_uart = { 0 };
 /** @addtogroup Projects_Examples_USB
@@ -108,7 +107,7 @@ void uart_pin_init(void)
     ald_uart_init(&h_uart);
 }
 
-void usb_dc_low_level_init(void)
+void usb_dc_low_level_init(uint8_t busid)
 {
     ald_pmu_perh_power_config(PMU_POWER_USB, ENABLE);
     ald_cmu_perh_clock_config(CMU_PERH_USB, ENABLE);
@@ -118,6 +117,11 @@ void usb_dc_low_level_init(void)
     ald_mcu_irq_config(USB_INT_IRQn, 2, 2, ENABLE);
     ald_mcu_irq_config(USB_DMA_IRQn, 2, 2, ENABLE);
     usb_pin_init();
+}
+
+void usb_dc_low_level_deinit(uint8_t busid)
+{
+
 }
 
 void delay(uint32_t delay_us)

@@ -40,7 +40,7 @@
 */
 // #define CONFIG_USB_MEMCPY_DISABLE
 
-/* ================= USB Device Stack Configuration ================ */
+/* ================ USB Device Stack Configuration ================ */
 
 /* Ep0 in and out transfer buffer */
 #ifndef CONFIG_USBDEV_REQUEST_BUFFER_LEN
@@ -148,25 +148,49 @@
 #define CONFIG_USBDEV_RNDIS_USING_LWIP
 #define CONFIG_USBDEV_CDC_ECM_USING_LWIP
 
-/* ================ USB HOST Stack Configuration ================== */
+/* ================ USB HOST Stack Configuration ================ */
 
-#define CONFIG_USBHOST_MAX_RHPORTS          1
-#define CONFIG_USBHOST_MAX_EXTHUBS          1
-#define CONFIG_USBHOST_MAX_EHPORTS          4
-#define CONFIG_USBHOST_MAX_INTERFACES       8
+#ifndef CONFIG_USBHOST_MAX_RHPORTS
+#define CONFIG_USBHOST_MAX_RHPORTS 1
+#endif
+#ifndef CONFIG_USBHOST_MAX_EXTHUBS
+#define CONFIG_USBHOST_MAX_EXTHUBS 0
+#endif
+#ifndef CONFIG_USBHOST_MAX_EHPORTS
+#define CONFIG_USBHOST_MAX_EHPORTS 4
+#endif
+#ifndef CONFIG_USBHOST_MAX_INTERFACES
+#define CONFIG_USBHOST_MAX_INTERFACES 8
+#endif
+#ifndef CONFIG_USBHOST_MAX_INTF_ALTSETTINGS
 #define CONFIG_USBHOST_MAX_INTF_ALTSETTINGS 2
-#define CONFIG_USBHOST_MAX_ENDPOINTS        4
+#endif
+#ifndef CONFIG_USBHOST_MAX_ENDPOINTS
+#define CONFIG_USBHOST_MAX_ENDPOINTS 4
+#endif
 
-#define CONFIG_USBHOST_MAX_CDC_ACM_CLASS 4
-#define CONFIG_USBHOST_MAX_HID_CLASS     4
-#define CONFIG_USBHOST_MAX_MSC_CLASS     2
-#define CONFIG_USBHOST_MAX_AUDIO_CLASS   1
-#define CONFIG_USBHOST_MAX_VIDEO_CLASS   1
+#ifndef CONFIG_USBHOST_MAX_SERIAL_CLASS
+#define CONFIG_USBHOST_MAX_SERIAL_CLASS 4
+#endif
+#ifndef CONFIG_USBHOST_MAX_HID_CLASS
+#define CONFIG_USBHOST_MAX_HID_CLASS 4
+#endif
+#ifndef CONFIG_USBHOST_MAX_MSC_CLASS
+#define CONFIG_USBHOST_MAX_MSC_CLASS 2
+#endif
+#ifndef CONFIG_USBHOST_MAX_AUDIO_CLASS
+#define CONFIG_USBHOST_MAX_AUDIO_CLASS 1
+#endif
+#ifndef CONFIG_USBHOST_MAX_VIDEO_CLASS
+#define CONFIG_USBHOST_MAX_VIDEO_CLASS 1
+#endif
+//#define CONFIG_USBHOST_MAX_XBOX_CLASS    2
 
 #define CONFIG_USBHOST_DEV_NAMELEN 16
 
+/* enum thread priority should be the lower than usb application priority */
 #ifndef CONFIG_USBHOST_PSC_PRIO
-#define CONFIG_USBHOST_PSC_PRIO 0
+#define CONFIG_USBHOST_PSC_PRIO 29
 #endif
 #ifndef CONFIG_USBHOST_PSC_STACKSIZE
 #define CONFIG_USBHOST_PSC_STACKSIZE 2048
@@ -188,8 +212,20 @@
 #define CONFIG_USBHOST_CONTROL_TRANSFER_TIMEOUT 500
 #endif
 
+#ifndef CONFIG_USBHOST_SERIAL_RX_SIZE
+#define CONFIG_USBHOST_SERIAL_RX_SIZE 2048
+#endif
+
 #ifndef CONFIG_USBHOST_MSC_TIMEOUT
 #define CONFIG_USBHOST_MSC_TIMEOUT 5000
+#endif
+
+/* Host net thread configuration */
+#ifndef CONFIG_USBHOST_NET_PRIO
+#define CONFIG_USBHOST_NET_PRIO 20
+#endif
+#ifndef CONFIG_USBHOST_NET_STACKSIZE
+#define CONFIG_USBHOST_NET_STACKSIZE 2048
 #endif
 
 /* This parameter affects usb performance, and depends on (TCP_WND)tcp eceive windows size,
@@ -247,60 +283,38 @@
 #define CONFIG_USBHOST_BLUETOOTH_RX_SIZE 2048
 #endif
 
-/* ================ USB Device Port Configuration ================*/
+#ifndef CONFIG_USBHOST_LIBUSB_STACKSIZE
+#define CONFIG_USBHOST_LIBUSB_STACKSIZE 2048
+#endif
+
+#ifndef CONFIG_USBHOST_LIBUSB_PRIO
+#define CONFIG_USBHOST_LIBUSB_PRIO 10
+#endif
+
+/* ================ USB IP Configuration ================ */
+
+// Note: when you use, please clean other usb ip configs, just use the one you need
+
+/* ---------------- Common Configuration ---------------- */
 
 #ifndef CONFIG_USBDEV_MAX_BUS
 #define CONFIG_USBDEV_MAX_BUS 1
 #endif
 
-// #define CONFIG_USBDEV_SOF_ENABLE
-
-/* ---------------- FSDEV Configuration ---------------- */
-//#define CONFIG_USBDEV_FSDEV_PMA_ACCESS 2 // maybe 1 or 2, many chips may have a difference
-
-/* ---------------- DWC2 Configuration ---------------- */
-/* enable dwc2 buffer dma mode for device
- * in xxx32 chips, only pb14/pb15 can support dma mode, pa11/pa12 is not supported(only a few supports, but we ignore them)
-*/
-// #define CONFIG_USB_DWC2_DMA_ENABLE
-
-/* ---------------- MUSB Configuration ---------------- */
-#define CONFIG_USB_MUSB_EP_NUM 6
-// #define CONFIG_USB_MUSB_SUNXI
-
-/* ================ USB Host Port Configuration ==================*/
 #ifndef CONFIG_USBHOST_MAX_BUS
 #define CONFIG_USBHOST_MAX_BUS 1
 #endif
 
-/* ---------------- EHCI Configuration ---------------- */
+// #define CONFIG_USBDEV_SOF_ENABLE
 
-#define CONFIG_USB_EHCI_HCCR_OFFSET     (0x0)
-#define CONFIG_USB_EHCI_FRAME_LIST_SIZE 1024
-#define CONFIG_USB_EHCI_QH_NUM          10
-#define CONFIG_USB_EHCI_QTD_NUM         (CONFIG_USB_EHCI_QH_NUM * 3)
-#define CONFIG_USB_EHCI_ITD_NUM         4
-// #define CONFIG_USB_EHCI_HCOR_RESERVED_DISABLE
-// #define CONFIG_USB_EHCI_CONFIGFLAG
-// #define CONFIG_USB_EHCI_ISO
-// #define CONFIG_USB_EHCI_WITH_OHCI
-// #define CONFIG_USB_EHCI_DESC_DCACHE_ENABLE
+/* Enable OTG support, only support hpmicro now */
+// #define CONFIG_USB_OTG_ENABLE
 
-/* ---------------- OHCI Configuration ---------------- */
-#define CONFIG_USB_OHCI_HCOR_OFFSET (0x0)
-#define CONFIG_USB_OHCI_ED_NUM 10
-#define CONFIG_USB_OHCI_TD_NUM 3
-// #define CONFIG_USB_OHCI_DESC_DCACHE_ENABLE
+/* Support multiple device controller with different IP */
+// #define CONFIG_USBDEV_MULT_DC
 
-/* ---------------- XHCI Configuration ---------------- */
-#define CONFIG_USB_XHCI_HCCR_OFFSET (0x0)
-
-/* ---------------- DWC2 Configuration ---------------- */
-// nothing to define
-
-/* ---------------- MUSB Configuration ---------------- */
-#define CONFIG_USB_MUSB_PIPE_NUM 6
-// #define CONFIG_USB_MUSB_SUNXI
+/* Support multiple host controller with different IP */
+// #define CONFIG_USBHOST_MULT_HC
 
 /* When your chip hardware supports high-speed and wants to initialize it in high-speed mode,
  * the relevant IP will configure the internal or external high-speed PHY according to CONFIG_USB_HS.
@@ -308,6 +322,13 @@
  * in xxx32 chips, only pb14/pb15 can support hs mode, pa11/pa12 is not supported(only a few supports, but we ignore them).
 */
 // #define CONFIG_USB_HS
+
+/* ---------------- MUSB Configuration ---------------- */
+#define CONFIG_USB_MUSB_EP_NUM   6
+#define CONFIG_USB_MUSB_PIPE_NUM CONFIG_USB_MUSB_EP_NUM
+// #define CONFIG_USB_MUSB_SUNXI
+// #define CONFIG_USB_MUSB_SIFLI
+// #define CONFIG_USB_MUSB_WITHOUT_MULTIPOINT
 
 #ifndef usb_phyaddr2ramaddr
 #define usb_phyaddr2ramaddr(addr) (addr)
@@ -318,4 +339,5 @@
 #endif
 
 #define CONFIG_USB_HS
+
 #endif
