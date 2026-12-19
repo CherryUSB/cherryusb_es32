@@ -36,7 +36,7 @@
 #ifdef ALD_DMA
 #include "ald_dma.h"
 #endif
-
+#include "usbd_core.h"
 
 /** @addtogroup Projects_Examples_ALD
   * @{
@@ -158,8 +158,6 @@ void DMA_Handler(void)
   */
 void USB_INT_Handler()
 {
-	//usb0_device_int_handler();
-    extern void USBD_IRQHandler(uint8_t busid);
     USBD_IRQHandler(0);
 }
 
@@ -167,10 +165,10 @@ void USB_INT_Handler()
   * @brief  USB_DMA IRQ#71 handler
   * @retval None
   */
-//void USB_DMA_Handler()
-//{
-//	usb0_dma_int_handler();
-//}
+void USB_DMA_Handler()
+{
+	USBD_IRQHandler(0);
+}
 /**
   * @}
   */

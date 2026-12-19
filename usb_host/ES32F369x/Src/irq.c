@@ -41,8 +41,6 @@
 
 #include "usbh_core.h"
 
-extern struct usbh_bus *usb_otg_hs_bus;
-
 /** @addtogroup Projects_Examples_ALD
   * @{
   */
@@ -166,7 +164,6 @@ void DMA_Handler(void)
   */
 void USB_INT_Handler()
 {
-    extern void USBH_IRQHandler(uint8_t busid);
     USBH_IRQHandler(0);
 }
 
@@ -174,10 +171,10 @@ void USB_INT_Handler()
   * @brief  USB_DMA IRQ#71 handler
   * @retval None
   */
-//void USB_DMA_Handler()
-//{
-//	usb0_dma_int_handler();
-//}
+void USB_DMA_Handler()
+{
+	USBH_IRQHandler(0);
+}
 /**
   * @}
   */
